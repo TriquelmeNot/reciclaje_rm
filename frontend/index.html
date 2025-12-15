@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ReciclaFacil - Home</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">ReciclaFacil</div>
+        <nav class="nav">
+            <a href="login.html" id="nav-login" style="margin-right:12px">Login</a>
+            <a href="register.html" id="nav-register" style="margin-right:12px">Registro</a>
+
+            <a href="index.html">Home</a>
+
+            <a href="/logout/" id="nav-logout" style="display:none;margin-left:12px">Cerrar sesión</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>Mapa de Puntos de Reciclaje</h1>
+            <div class="controls">
+                <button id="btn-filtros">Filtros</button>
+                <input id="search" placeholder="Buscar dirección">
+            </div>
+        </section>
+
+        <section class="map-container">
+            <div id="map-placeholder">[Mapa placeholder]</div>
+        </section>
+    </main>
+
+    <footer>
+        <small>ReciclaFacil - Demo</small>
+    </footer>
+
+    <script src="js/map.js"></script>
+    <script src="js/app.js"></script>
+    <!-- Static prototype page: login/register links are visible here. The Django-served template controls visibility when needed. -->
+    <script>
+    (function(){
+        async function getWhoami(){
+            try{
+                const res = await fetch('/api/whoami/', { credentials: 'include' });
+                if(!res.ok) return;
+                const data = await res.json();
+                if(data.authenticated){
+                    const loginEl = document.getElementById('nav-login');
+                    const regEl = document.getElementById('nav-register');
+                    if(loginEl) loginEl.style.display = 'none';
+                    if(regEl) regEl.style.display = 'none';
+
+                    const nav = document.querySelector('.nav');
+                    let welcome = document.getElementById('nav-welcome');
+                    if(!welcome){
+                        welcome = document.createElement('span');
+                        welcome.id = 'nav-welcome';
+                        welcome.style.marginRight = '12px';
+                        welcome.style.fontWeight = '600';
+                        nav.insertBefore(welcome, document.getElementById('nav-logout'));
+                    }
+                    welcome.textContent = 'Bienvenido, ' + (data.username || '');
+
+                    const logoutLink = document.getElementById('nav-logout');
+                    if(logoutLink){
+                        logoutLink.style.display = 'inline-block';
+                        logoutLink.addEventListener('click', async function(e){
+                            e.preventDefault();
+                            // read CSRF token from cookie
+                            const match = document.cookie.match('(^|;)\\s*csrftoken\\s*=\\s*([^;]+)');
+                            const csrftoken = match ? match[2] : '';
+                            await fetch('/logout/', {
+                                method: 'POST',
+                                credentials: 'include',
+                                headers: {
+                                    'X-CSRFToken': csrftoken,
+                                    'Accept': 'application/json'
+                                }
+                            });
+                            window.location.reload();
+                        });
+                    }
+                }
+            }catch(err){
+                console.error('whoami error', err);
+            }
+        }
+        getWhoami();
+    })();
+    </script>
+</body>
+</html>

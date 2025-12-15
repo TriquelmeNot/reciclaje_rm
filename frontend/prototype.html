@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Prototipo - ReciclaFacil</title>
+    <link rel="stylesheet" href="css/prototype.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">ReciclaFacil</div>
+        <nav class="nav">
+            <a href="#">Home</a>
+            <a href="#" id="nav-login">Login</a>
+            <a href="#" id="nav-register">Registro</a>
+            <a href="#" id="nav-panel" style="display:none">Mi Panel</a>
+        </nav>
+    </header>
+
+    <main class="layout">
+        <aside class="sidebar">
+            <div class="controls">
+                <input id="search" placeholder="Buscar dirección o nombre...">
+                <div class="dropdown">
+                    <button id="reciclar-btn" class="filtro-btn">Reciclar: Todos ▾</button>
+                    <div id="reciclar-menu" class="dropdown-menu" style="display:none">
+                        <button class="material-item" data-tipo="">Todos</button>
+                        <button class="material-item" data-tipo="aluminio">Latas de Aluminio</button>
+                        <button class="material-item" data-tipo="carton">Cartón</button>
+                        <button class="material-item" data-tipo="vidrio">Vidrio</button>
+                        <button class="material-item" data-tipo="plastico">Plástico</button>
+                        <button class="material-item" data-tipo="papel">Papel</button>
+                    </div>
+                </div>
+            </div>
+
+            <h3>Lista de Puntos</h3>
+            <ul id="puntos-list" class="puntos-list">
+                <!-- populated by JS -->
+            </ul>
+        </aside>
+
+        <section class="map-area">
+            <div id="map"></div>
+        </section>
+    </main>
+
+    <footer>
+        <small>ReciclaFacil - Prototipo UI / UX</small>
+    </footer>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="js/prototype.js"></script>
+</body>
+</html>

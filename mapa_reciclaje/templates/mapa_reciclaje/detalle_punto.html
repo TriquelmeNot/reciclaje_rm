@@ -1,0 +1,39 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Detalle del Punto - ReciclaFacil</title>
+    <link rel="stylesheet" href="{% static 'mapa_reciclaje/css/styles.css' %}">
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">ReciclaFacil</div>
+        <nav class="nav">
+            <a href="{% url 'mapa' %}">Home</a>
+            <a href="{% url 'login' %}" id="nav-login">Login</a>
+            <a href="{% url 'register' %}" id="nav-register">Registro</a>
+            <span id="nav-username" style="display:none;margin-left:12px"></span>
+            <a href="#" id="nav-panel" style="display:none;margin-left:12px"></a>
+            
+            <a href="{% url 'logout' %}" id="nav-logout" style="display:none;margin-left:12px">Cerrar sesión</a>
+        </nav>
+    </header>
+
+    <main class="detail-page">
+        <h2 id="punto-nombre">{{ punto.nombre }}</h2>
+        <p id="punto-direccion">{{ punto.direccion }}</p>
+        <div id="punto-materiales">Materiales: {% for m in punto.materiales.all %}{{ m.get_nombre_display }}{% if not forloop.last %}, {% endif %}{% endfor %}</div>
+        <div id="punto-horario">Horario: {{ punto.horario|default:"No disponible" }}</div>
+
+        <form action="{% url 'reporte_problema' %}" method="get">
+            <input type="hidden" name="punto_id" value="{{ punto.id }}">
+            <button type="submit" id="reportar-btn">Reportar problema</button>
+        </form>
+        <a href="{% url 'mapa' %}">Volver al home</a>
+    </main>
+
+    <script src="{% static 'mapa_reciclaje/js/app.js' %}"></script>
+</body>
+</html>

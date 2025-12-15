@@ -1,0 +1,44 @@
+*{box-sizing:border-box;font-family:Segoe UI, Roboto, Arial, sans-serif}
+.body-bg {
+    background: #0b5ed7; /* azul de perímetro */
+}
+body{
+    margin:0;
+    color:#222;
+    background-image: url('../images/fondo-reciclaje.jpg');
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;background:#0b5ed7;color:white}
+.topbar .brand{font-weight:700}
+.topbar .nav{display:flex;align-items:center;gap:12px}
+.topbar .nav a{color:white;text-decoration:none}
+
+/* Ensure nav is visible and above other elements */
+.topbar {z-index: 500}
+
+/* Ensure nav doesn't overflow: allow horizontal scrolling if needed */
+.topbar .nav { overflow-x: auto; }
+.layout{display:flex;height:calc(100vh - 112px);padding:12px;gap:12px}
+.sidebar{width:300px;padding:14px;border-radius:8px;background:white;overflow:auto}
+.map-area{flex:1;position:relative;background:transparent;padding:0;border-radius:0}
+/* Make the actual Leaflet map fill the entire map-area (replace previous blue frame with the map) */
+#map{position:absolute;inset:0;border-radius:0;background:transparent;width:100%;height:100%}
+.controls{display:flex;gap:8px;align-items:center;margin-bottom:12px}
+#search{flex:1;padding:8px;border:1px solid #d1d7e6;border-radius:6px}
+.filtro-btn{padding:8px 10px;border-radius:6px;border:1px solid #d1d7e6;background:#fff;cursor:pointer}
+.dropdown-menu{margin-top:6px;background:#fff;border:1px solid #e1e5ee;padding:8px;border-radius:6px;box-shadow:0 6px 18px rgba(12,20,40,0.06)}
+.material-item{display:block;padding:8px;border:none;background:transparent;text-align:left;width:100%;cursor:pointer}
+.material-item:hover{background:#f3f6ff}
+.puntos-list{list-style:none;padding:0;margin:0}
+.puntos-list li{padding:10px;border-bottom:1px solid #f0f2f7}
+.puntos-list li h4{margin:0 0 6px 0;font-size:15px}
+.puntos-list li p{margin:0;font-size:13px;color:#555}
+footer{padding:12px 18px;background:#fff;border-top:1px solid #e1e5ee}
+@media(max-width:900px){
+    .layout{flex-direction:column}
+    .sidebar{width:100%;height:260px;border-right:none;border-bottom:1px solid #e1e5ee}
+    .map-area{height:calc(100vh - 360px)}
+}

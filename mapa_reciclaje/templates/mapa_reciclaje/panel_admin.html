@@ -1,0 +1,55 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Panel Admin - ReciclaFacil</title>
+    <link rel="stylesheet" href="{% static 'mapa_reciclaje/css/styles.css' %}">
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">ReciclaFacil</div>
+        <nav class="nav">
+            <a href="{% url 'mapa' %}">Home</a>
+            <span id="nav-username" style="display:none;margin-left:12px"></span>
+            <a href="#" id="nav-panel" style="display:none;margin-left:12px"></a>
+            
+            <a href="{% url 'logout' %}" id="nav-logout" style="display:none;margin-left:12px">Cerrar sesión</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Panel de Administración</h2>
+        <section>
+            <h3>Reportes</h3>
+            <table class="table">
+                <thead><tr><th>ID</th><th>Usuario</th><th>Detalle</th></tr></thead>
+                <tbody>
+                    {% for r in reportes %}
+                        <tr><td>{{ r.id }}</td><td>{{ r.usuario.username }}</td><td>{{ r.descripcion }}</td></tr>
+                    {% empty %}
+                        <tr><td colspan="3">Sin reportes</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+
+        <section>
+            <h3>Crear/Editar TipoMaterial</h3>
+            <form id="tipo-form" method="post" action="{% url 'crear_tipo' %}">
+                {% csrf_token %}
+                <label>Nombre</label>
+                <input name="nombre">
+                <label>Color</label>
+                <input name="color" type="color" value="#007bff">
+                <button type="submit">Guardar</button>
+            </form>
+        </section>
+
+        <a href="{% url 'mapa' %}">Volver al home</a>
+    </main>
+
+    <script src="{% static 'mapa_reciclaje/js/app.js' %}"></script>
+</body>
+</html>

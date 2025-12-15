@@ -1,0 +1,55 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Login - ReciclaFacil</title>
+    <link rel="stylesheet" href="{% static 'mapa_reciclaje/css/styles.css' %}">
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">ReciclaFacil</div>
+        <nav class="nav">
+            <a href="{% url 'mapa' %}">Home</a>
+            {% if user.is_authenticated %}
+                <span style="margin-left:12px">Hola, {{ user.username }}</span>
+                {% if user.is_staff %}
+                    <a href="{% url 'panel_admin' %}" style="margin-left:12px">Panel Admin</a>
+                {% else %}
+                    <a href="{% url 'panel_usuario' %}" style="margin-left:12px">Mi panel</a>
+                {% endif %}
+                <a href="{% url 'logout' %}" style="margin-left:12px">Cerrar sesión</a>
+            {% else %}
+                <a href="{% url 'login' %}" id="nav-login" style="margin-left:12px">Login</a>
+                <a href="{% url 'register' %}" id="nav-register" style="margin-left:12px">Registro</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <main class="form-page">
+        <h2>Iniciar sesión</h2>
+        <div class="role-buttons" style="margin-bottom:10px">
+            <button id="btn-admin" class="filtro-btn">Iniciar como Administrador</button>
+            <button id="btn-soporte" class="filtro-btn">Iniciar como Soporte</button>
+            <button id="btn-usuario" class="filtro-btn">Iniciar como Usuario</button>
+        </div>
+        <form id="login-form" method="post" action="{% url 'login' %}">
+            {% csrf_token %}
+            <label>Email o usuario</label>
+            <input type="text" name="username" required>
+
+            <label>Contraseña</label>
+            <input type="password" name="password" required>
+
+            <button type="submit">Entrar</button>
+        </form>
+        {% if error %}
+            <div class="form-error" style="color:#b00020;margin-top:10px">{{ error }}</div>
+        {% endif %}
+        <a href="{% url 'mapa' %}">Volver al home</a>
+    </main>
+
+    <script src="{% static 'mapa_reciclaje/js/app.js' %}"></script>
+</body>
+</html>

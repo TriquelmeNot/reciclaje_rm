@@ -1,0 +1,130 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ReciclaFacil - Home</title>
+    <link rel="stylesheet" href="{% static 'mapa_reciclaje/css/styles.css' %}">
+    <link rel="stylesheet" href="{% static 'mapa_reciclaje/css/prototype.css' %}">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">ReciclaFacil</div>
+        <nav class="nav" id="main-nav">
+            <a href="{% url 'login' %}" id="nav-login" style="margin-right:12px">Login</a>
+            <a href="{% url 'register' %}" id="nav-register" style="margin-right:12px">Registro</a>
+
+            <a href="{% url 'mapa' %}">Home</a>
+
+            <span id="nav-welcome" style="margin-left:12px;font-weight:600;display:none"></span>
+            <div id="nav-auth-panel" style="display:none;margin-left:12px">
+                {% if user.is_staff %}
+                    <a href="{% url 'panel_admin' %}" style="margin-right:12px;color:white;text-decoration:none">Panel Admin</a>
+                {% else %}
+                    <a href="{% url 'panel_usuario' %}" style="margin-right:12px;color:white;text-decoration:none">Mi panel</a>
+                {% endif %}
+                <form id="logout-form" method="post" action="{% url 'logout' %}" style="display:inline">
+                    {% csrf_token %}
+                    <button type="submit" style="background:none;border:none;color:white;cursor:pointer;padding:0;font:inherit;text-decoration:underline">Cerrar sesión</button>
+                </form>
+            </div>
+        </nav>
+    </header>
+
+    <main class="layout">
+        <aside class="sidebar">
+            <div class="controls">
+                <input id="search" placeholder="Buscar dirección o nombre...">
+                <div class="dropdown">
+                    <button id="reciclar-btn" class="filtro-btn">Reciclar ▾</button>
+                    <div id="reciclar-menu" class="dropdown-menu" style="display:none">
+                        <button class="material-item" data-tipo="">Todos</button>
+                        <button class="material-item" data-tipo="aluminio">Latas de Aluminio</button>
+                        <button class="material-item" data-tipo="carton">Cartón</button>
+                        <button class="material-item" data-tipo="vidrio">Vidrio</button>
+                        <button class="material-item" data-tipo="plastico">Plástico</button>
+                        <button class="material-item" data-tipo="papel">Papel</button>
+                    </div>
+                </div>
+            </div>
+
+            <h3>Lista de Puntos</h3>
+            <ul id="puntos-list" class="puntos-list"></ul>
+        </aside>
+
+        <section class="map-area">
+            <div id="map"></div>
+        </section>
+    </main>
+
+    <footer>
+        <small>ReciclaFacil - Demo</small>
+        <nav class="footer-nav">
+            <a href="{% url 'sobre' %}">Sobre Nosotros</a>
+        </nav>
+    </footer>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="{% static 'mapa_reciclaje/js/map.js' %}"></script>
+    <script src="{% static 'mapa_reciclaje/js/app.js' %}"></script>
+    <script>
+    function verificarAutenticacion() {
+        console.log('=== VERIFICANDO AUTENTICACIÓN ===');
+        
+        fetch('/api/whoami/', { 
+            method: 'GET',
+            credentials: 'include'
+        })
+        .then(res => res.json())
+        .then(data => {
+            console.log('Respuesta whoami:', data);
+            
+            if(data.authenticated && data.username) {
+                console.log('✓ Usuario autenticado:', data.username);
+                
+                // Obtener elementos
+                const loginBtn = document.getElementById('nav-login');
+                const regBtn = document.getElementById('nav-register');
+                const welcomeSpan = document.getElementById('nav-welcome');
+                const authPanel = document.getElementById('nav-auth-panel');
+                
+                // ELIMINAR completamente los botones de login/registro
+                if(loginBtn) {
+                    loginBtn.remove();
+                    console.log('✓ nav-login ELIMINADO');
+                }
+                if(regBtn) {
+                    regBtn.remove();
+                    console.log('✓ nav-register ELIMINADO');
+                }
+                
+                // Mostrar bienvenida
+                if(welcomeSpan) {
+                    welcomeSpan.textContent = 'Bienvenido, ' + data.username;
+                    welcomeSpan.style.display = 'inline';
+                    console.log('✓ nav-welcome mostrado:', welcomeSpan.textContent);
+                }
+                
+                // Mostrar panel auth
+                if(authPanel) {
+                    authPanel.style.display = 'inline';
+                    console.log('✓ nav-auth-panel mostrado');
+                }
+            } else {
+                console.log('✗ Usuario NO autenticado');
+            }
+        })
+        .catch(err => console.error('Error en whoami:', err));
+    }
+    
+    // Ejecutar cuando el DOM esté completamente listo
+    if(document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', verificarAutenticacion);
+    } else {
+        verificarAutenticacion();
+    }
+    </script>
+</body>
+</html>

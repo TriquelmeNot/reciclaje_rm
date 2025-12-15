@@ -1,0 +1,40 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sobre Nosotros - ReciclaFacil</title>
+  <link rel="stylesheet" href="{% static 'mapa_reciclaje/css/styles.css' %}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">ReciclaFacil</div>
+    <nav class="nav">
+      <a href="{% url 'mapa' %}">Home</a>
+        <a href="{% url 'login' %}" id="nav-login">Login</a>
+        <a href="{% url 'register' %}" id="nav-register">Registro</a>
+        <span id="nav-username" style="display:none;margin-left:12px"></span>
+        <a href="#" id="nav-panel" style="display:none;margin-left:12px"></a>
+      
+        <a href="{% url 'logout' %}" id="nav-logout" style="display:none;margin-left:12px">Cerrar sesión</a>
+    </nav>
+  </header>
+
+  <main class="form-page">
+    <h2>Sobre Nosotros</h2>
+    <p>
+      Somos <strong>ReciclaFacil</strong>, una iniciativa orientada a ayudar a la ciudadanía a encontrar y conocer los puntos de recolección de materiales reciclables en la Región Metropolitana. Nuestro objetivo es fomentar el reciclaje, facilitar el acceso a información útil y apoyar la sustentabilidad local.
+    </p>
+    <p>
+      Somos estudiantes del Instituto Inacap y desarrollamos esta plataforma como un proyecto educativo para acercar herramientas prácticas a la comunidad.
+    </p>
+    <h3>Equipo</h3>
+    <p>Nombre(s) del equipo (certificado: <em>ReciclaFacil</em>).</p>
+    <img src="https://via.placeholder.com/400x180.png?text=ReciclaFacil+Imagen+Referencia" alt="Imagen referencia" style="margin-top:16px;display:block;max-width:100%;height:auto">
+    <a href="{% url 'mapa' %}">Volver al home</a>
+  </main>
+
+  <script src="{% static 'mapa_reciclaje/js/app.js' %}"></script>
+</body>
+</html>
